@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIQ - Plataforma Institucional</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f2f4f8;
+      color: #333;
+    }
+    header {
+      background-color: #1434A4;
+      color: white;
+      padding: 0.7em 2em 0.7em 1em;
+      display: flex;
+      align-items: center;
+      gap: 1em;
+    }
+    .logo-uniq {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background-color: #fff;
+      object-fit: cover;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+    .titulo-header {
+      flex: 1;
+      text-align: left;
+    }
+    .titulo-header h1 {
+      margin: 0;
+      font-size: 2em;
+      font-weight: bold;
+    }
+    .titulo-header p {
+      margin: 0;
+      font-size: 1em;
+      opacity: 0.93;
+    }
+    nav {
+      background-color: #e6e9f0;
+      display: flex;
+      justify-content: space-around;
+      padding: 1em 0;
+    }
+    nav a {
+      color: #1434A4;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    section {
+      padding: 2em;
+    }
+    .card {
+      background-color: white;
+      padding: 1.5em;
+      margin: 1em 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .qr {
+      width: 100px;
+      height: 100px;
+      background-color: #ccc;
+      display: inline-block;
+      border-radius: 16px;
+      margin-top: 1em;
+    }
+    /* Estilo para el login */
+    #login {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      height: 100vh;
+    }
+    #login input, #login button {
+      font-size:1em;
+      padding:0.7em;
+      margin-bottom:1em;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      width: 240px;
+    }
+    #login button {
+      background:#1434A4;
+      color:white;
+      border:none;
+      cursor:pointer;
+      width: 260px;
+      font-weight: bold;
+    }
+    #plataforma {
+      display: none;
+    }
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 0.4em;
+        padding: 1em 0.5em;
+        text-align: center;
+      }
+      .titulo-header h1 {
+        font-size: 1.3em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN -->
+  <div id="login">
+    <img src="logo-uniq.jpg" alt="Logo UNIQ" class="logo-uniq" />
+    <h2 style="margin-top:8px;">Iniciar sesión en Plataforma UNIQ</h2>
+    <input type="text" id="nombreUsuario" placeholder="Ingresa tu nombre completo">
+    <button onclick="iniciarSesion()">Entrar</button>
+  </div>
+
+  <!-- PLATAFORMA INSTITUCIONAL -->
+  <div id="plataforma">
+    <header>
+      <img src="logo-uniq.jpg" alt="Logo UNIQ" class="logo-uniq" />
+      <div class="titulo-header">
+        <h1>Plataforma Institucional UNIQ</h1>
+        <p id="saludo">Bienvenido, Nombre del Estudiante</p>
+      </div>
+    </header>
+
+    <nav>
+      <a href="#credencial">Credencial</a>
+      <a href="#horario">Horario</a>
+      <a href="#calificaciones">Calificaciones</a>
+      <a href="#personal">Personal</a>
+      <a href="#protocolos">Protocolos</a>
+    </nav>
+
+<section id="credencial">
+  <div class="card" style="text-align:center;">
+    <h2>Credencial Digital</h2>
+    <p id="infoNombre">Nombre: <span id="nombreCredencial"></span><br>
+    Carrera: Pedagogía<br>Matrícula: UNIQ1023M</p>
+    <img src="qr.png" alt="Código QR" class="qr">
+  </div>
+</section>
+
+
+    <section id="horario">
+      <div class="card">
+        <h2>Horario</h2>
+        <p>Ejemplo del horario del grupo M-A1.</p>
+        <ul>
+          <li>Lunes 7:00 - 8:40 → Álgebra</li>
+          <li>Martes 7:00 - 8:40 → Inglés Técnico</li>
+          <li>Miércoles 10:00 - 11:40 → Programación I</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="calificaciones">
+      <div class="card">
+        <h2>Calificaciones</h2>
+        <p>Primer Cuatrimestre:</p>
+        <ul>
+          <li>Álgebra: 9.0</li>
+          <li>Programación I: 8.5</li>
+          <li>Laboratorio I: 9.2</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="personal">
+      <div class="card">
+        <h2>Ejemplo del Personal</h2>
+        <p><strong>Nombre:</strong> Mtra. Lucía Mendoza<br>
+          <strong>Área:</strong> Psicopedagogía<br>
+          <strong>Formación:</strong> Lic. en Psicología con Maestría en Educación<br>
+          <strong>Funciones:</strong> Brindar atención emocional, diagnósticos y orientación a estudiantes.<br>
+          <strong>Lema:</strong> "Comprender, acompañar y transformar"</p>
+      </div>
+    </section>
+
+    <section id="protocolos">
+      <div class="card">
+        <h2>Protocolos de Seguridad</h2>
+        <ul>
+          <li>Evacuación por sismo e incendio</li>
+          <li>Simulacros semestrales</li>
+          <li>Monitoreo con drones</li>
+          <li>Acceso a manuales en PDF desde aquí</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function iniciarSesion() {
+      var nombre = document.getElementById('nombreUsuario').value;
+      if(nombre.trim() === "") {
+        alert("Por favor ingresa tu nombre completo.");
+        return;
+      }
+      document.getElementById('login').style.display = "none";
+      document.getElementById('plataforma').style.display = "block";
+      document.getElementById('saludo').innerHTML = "Bienvenido, " + nombre;
+      document.getElementById('nombreCredencial').textContent = nombre;
+    }
+  </script>
+</body>
+</html>
